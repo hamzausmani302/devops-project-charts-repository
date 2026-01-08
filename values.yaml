@@ -1,0 +1,14 @@
+global:
+auth-service:
+
+catalog-service:
+
+frontend-service:
+  gateway:
+    type: "no"
+
+inference-service:
+
+telemetry:
+  logging:
+    enabled: false

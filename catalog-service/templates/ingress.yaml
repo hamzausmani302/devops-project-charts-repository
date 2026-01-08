@@ -1,0 +1,28 @@
+{{- $gatewayType := .Values.trafficMode | default "ingress"  -}}
+{{- if eq $gatewayType "ingress" }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: catalog-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/use-regex: "true"
+    # Rewrite to backend path
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
+    # External auth URL (internal cluster service)
+    {{- if (coalesce .Values.ingressAnnotations .Values.global.ingressAnnotations  )}}
+    {{ (coalesce .Values.ingressAnnotations .Values.global.ingressAnnotations  )  | toYaml  }}
+    {{- end }}
+spec:
+  ingressClassName: {{ .Values.ingressClass | default "nginx" | quote }}
+  rules:
+    - http:
+        paths:
+          - path: /catalog-service(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: {{ printf "catalog-service-%s" .Values.global.activeColor }}
+                port:
+                  number: {{ .Values.service.port | default 8000 }}
+{{- end }}
+

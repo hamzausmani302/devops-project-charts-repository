@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ printf "catalog-service-%s" .Values.global.activeColor }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ printf "catalog-service-%s" .Values.global.activeColor }}
+  template:
+    metadata:
+      labels:
+        app: {{ printf "catalog-service-%s" .Values.global.activeColor }}
+    spec:
+      containers:
+      - name: catalog-service
+        image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+        ports:
+        - containerPort: {{ .Values.service.port }}
+        env:
+{{- range $k,$v := .Values.colorSpecificEnv }}
+        - name: {{ $k }}
+          value: {{ $v | replace "(color)" $.Values.global.activeColor  }}
+{{- end }}
+
+{{- range $k,$v := .Values.env }}
+        - name: {{ $k }}
+          value: {{ printf "%q" $v }}
+{{- end }}

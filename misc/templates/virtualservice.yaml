@@ -1,0 +1,38 @@
+{{- $root := .Values }}
+{{- $gatewayType := .Values.trafficMode | default "ingress"  -}}
+{{- if eq $gatewayType "virtualservice" }}
+{{- range $idx, $vs := .Values.virtualservices }}
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: vs-{{ $vs.name }}
+spec:
+  hosts: {{ append $vs.additionalHosts $root.hostName }}    
+  gateways: {{ $vs.gateways }}
+  http:
+  - match:
+    - uri:
+        regex: {{ $vs.matchString }}
+    rewrite:
+        uriRegexRewrite:
+            match: {{ $vs.matchString }}
+            rewrite: {{ $vs.rewriteString }}
+    route:
+{{ range $vs.destination }}
+    - destination:
+        port:
+          number: {{ .port }} # can be omitted if it's the only port for reviews
+        host: {{ .service }}
+      weight: {{ .weight }}
+{{ end }}
+{{ if $vs.mirrorTraffic }}
+    mirror: # The mirroring rule
+      host: {{ $vs.mirrorTraffic.host  }}
+      port: 
+        number: {{ $vs.mirrorTraffic.port }}
+    mirrorPercentage:
+      value: {{ $vs.mirrorTraffic.weight }}
+{{ end }}
+---
+{{ end }}
+{{- end -}}

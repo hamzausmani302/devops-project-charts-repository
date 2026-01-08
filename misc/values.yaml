@@ -1,0 +1,21 @@
+trafficMode: "ingress" # [ingress, gatewayapi, virtual service[istio specific]]
+
+enableGatewayApi: false
+mirrorTraffic: {}
+telemetry:
+  logging:
+    enabled: false
+  selectorLabels: {}
+  namespace: "default"
+
+hostName: "localhost.localdomain"
+virtualservices: []
+# - additionalHosts: []
+#   name: ""
+#   gateways: [istio-gateway]
+#   matchString: "REGEX_TO_MATCH"
+#   rewriteString: "REWRITE" 
+#   destination:
+#   - port: 80
+#     service: SVC_NAME 
+    # weight: 100

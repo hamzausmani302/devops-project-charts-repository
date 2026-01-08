@@ -1,0 +1,14 @@
+# alway use envoy in our case
+{{ if .Values.telemetry.logging.enabled }}
+apiVersion: telemetry.istio.io/v1
+kind: Telemetry
+metadata:
+  name: ingress-logs
+  namespace: {{ .Values.telemetry.namespace }}
+spec:
+  accessLogging:
+    - providers:
+        - name: envoy
+  selector:
+    {{ .Values.telemetry.selectorLabels | toYaml | indent 4 }}
+{{ end }}

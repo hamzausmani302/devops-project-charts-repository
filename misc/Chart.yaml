@@ -1,0 +1,6 @@
+apiVersion: v2
+name: misc
+description: A very basic Helm chart for frontend-service
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

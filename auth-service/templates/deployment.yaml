@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ printf "auth-service-%s" .Values.global.activeColor }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ printf "auth-service-%s" .Values.global.activeColor }}
+  template:
+    metadata:
+      labels:
+        app: {{ printf "auth-service-%s" .Values.global.activeColor }}
+    spec:
+      containers:
+      - name: auth-service
+        image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+        ports:
+        - containerPort: {{ .Values.service.port }}
+        env:
+{{- range $k,$v := .Values.env }}
+        - name: {{ $k }}
+          value: {{ printf "%q" $v }}
+{{- end }}

@@ -1,0 +1,8 @@
+replicaCount: 1
+image:
+  repository: rabbitmq
+  tag: "management-alpine"
+service:
+  type: ClusterIP
+  amqpPort: 5672
+  managementPort: 15672

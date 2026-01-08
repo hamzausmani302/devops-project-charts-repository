@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: frontend-env-{{ .Values.global.activeColor }}
+data:
+  env.js: |
+    window.__ENV__ = {
+        AUTH_SERVICE_URL: {{ .Values.authServiceUrl | quote }},
+        CATALOG_SERVICE_URL: {{ .Values.catalogServiceUrl | quote }}
+    };

@@ -1,0 +1,39 @@
+{{- $gatewayType := .Values.trafficMode | default "ingress"  }}
+{{ if eq $gatewayType "virtualservice" }}
+apiVersion: networking.istio.io/v1
+kind: Gateway
+metadata:
+  name: istio-gateway
+  namespace: default
+spec:
+  selector:
+    app: istio-ingress
+    istio: ingress 
+  servers:
+  - port:
+      number: 80
+      name: http
+      protocol: HTTP
+    hosts:
+    - localhost.localdomain
+    tls:
+      httpsRedirect: false 
+
+{{ end }}
+
+---
+
+
+{{ if eq $gatewayType "gatewayapi" -}}
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: app-gateway
+spec:
+  gatewayClassName: istio
+  listeners:
+  - name: http
+    hostname: "localhost.localdomain"
+    protocol: HTTP
+    port: 80
+{{ end }}

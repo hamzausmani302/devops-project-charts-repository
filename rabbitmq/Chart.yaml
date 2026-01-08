@@ -1,0 +1,6 @@
+apiVersion: v2
+name: rabbitmq
+description: A very basic Helm chart for rabbitmq
+type: application
+version: 1.0.0
+appVersion: "management-alpine"

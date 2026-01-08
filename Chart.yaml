@@ -1,0 +1,20 @@
+apiVersion: v2
+name: app-umbrella
+description: A very basic Helm chart for auth-service
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+dependencies:
+  - name: frontend-service
+    version: 0.x.x
+    repository: file://frontend-service
+  - name: auth-service
+    version: 0.1.x
+    repository: file://auth-service
+  - name: catalog-service
+    version: 0.x.x
+    repository: file://catalog-service
+  - name: inference-service
+    version: 0.x.x
+    repository: file://inference-service
+  
