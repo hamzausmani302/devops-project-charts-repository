@@ -43,4 +43,10 @@ jobs:
           cd $SERVICE
           helm lint .
           aws sts get-caller-identity
+          aws ecr get-login-password --region us-east-1 | helm registry login --username AWS --password-stdin 168836624397.dkr.ecr.us-east-1.amazonaws.com
+          helm package .
+          ls
+          helm push $SERVICE.tgz oci://168836624397.dkr.ecr.us-east-1.amazonaws.com/helm/$SERVICE
+
+
           
