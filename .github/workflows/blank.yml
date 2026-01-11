@@ -1,0 +1,42 @@
+# This is a basic workflow to help you get started with Actions
+
+name: Tag Charts and Push to ECR
+
+# Controls when the workflow will run
+on:
+  # Triggers the workflow on push or pull request events but only for the "main" branch
+  workflow_dispatch:
+    inputs:
+      tag_name: 
+        description: "Tag for pipeline"
+        required: true
+        type: string
+
+# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+jobs:
+  # This workflow contains a single job called "build"
+  build:
+    # The type of runner that the job will run on
+    runs-on: ubuntu-latest
+    
+    # Steps represent a sequence of tasks that will be executed as part of the job
+    steps:
+      - name: Setup AWS cli
+        # You may pin to the exact commit or the version.
+        # uses: isbang/setup-awscli@c36679b25aa4e5e6607b49b4c19dc64846edd901
+        uses: isbang/setup-awscli@v0.1.0
+            
+      - name: Setup helm
+        uses: hiberbee/github-action-helm@1.14.1
+      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
+      - uses: actions/checkout@v4
+      # Runs a single command using the runners shell
+      - name: Run a one-line script
+        run: |
+          TAG_NAME=${{ github.ref_name }}
+          SERVICE=$(echo $TAG_NAME |  cut -d ':' -f 1 )
+          VERSION=$(echo $TAG_NAME | cut -d ':' -f 2)
+          cd $SERVICE
+          helm lint .
+          aws sts get-caller-identity
+          
