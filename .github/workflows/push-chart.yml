@@ -36,6 +36,7 @@ jobs:
           TAG_NAME=${{ github.ref_name }}
           SERVICE=$(echo $TAG_NAME |  cut -d ':' -f 1 )
           VERSION=$(echo $TAG_NAME | cut -d ':' -f 2)
+          echo "$SERVICE $VERSION"
           cd $SERVICE
           helm lint .
           aws sts get-caller-identity
