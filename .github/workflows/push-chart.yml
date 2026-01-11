@@ -11,6 +11,10 @@ on:
         description: "Tag for pipeline"
         required: true
         type: string
+  push:
+    tags:
+    - '*.*.*'
+
 
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
@@ -36,7 +40,7 @@ jobs:
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         run: |
-          TAG_NAME=${{ inputs.ref_name }}
+          TAG_NAME=${{ github.ref_name }}
           SERVICE=$(echo $TAG_NAME |  cut -d ':' -f 1 )
           VERSION=$(echo $TAG_NAME | cut -d ':' -f 2)
           echo "$SERVICE $VERSION"
