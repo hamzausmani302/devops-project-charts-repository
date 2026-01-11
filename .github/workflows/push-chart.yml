@@ -7,7 +7,7 @@ on:
   # Triggers the workflow on push or pull request events but only for the "main" branch
   workflow_dispatch:
     inputs:
-      tag_name: 
+      ref_name: 
         description: "Tag for pipeline"
         required: true
         type: string
@@ -33,7 +33,7 @@ jobs:
       # Runs a single command using the runners shell
       - name: Run a one-line script
         run: |
-          TAG_NAME=${{ github.ref_name }}
+          TAG_NAME=${{ inputs.ref_name }}
           SERVICE=$(echo $TAG_NAME |  cut -d ':' -f 1 )
           VERSION=$(echo $TAG_NAME | cut -d ':' -f 2)
           echo "$SERVICE $VERSION"
