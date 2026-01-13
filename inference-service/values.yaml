@@ -2,7 +2,7 @@ global: {}
 replicaCount: 1
 image:
   repository: inference-service
-  tag: "1.0.1"
+  tag: "1.0.0"
 service:
   type: ClusterIP
   port: 8000
