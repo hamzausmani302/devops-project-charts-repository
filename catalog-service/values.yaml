@@ -1,5 +1,6 @@
 global:
   activeColor: "green"
+  imagePullSecrets: []
   ingressAnnotations: {}
 replicaCount: 1
 image:

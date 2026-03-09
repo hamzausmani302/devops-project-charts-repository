@@ -1,4 +1,5 @@
-global: {}
+global:
+  imagePullSecrets: []
 replicaCount: 1
 image:
   repository: inference-service

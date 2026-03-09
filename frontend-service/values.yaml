@@ -1,4 +1,5 @@
 global:
+  imagePullSecrets: []
   ingressAnnotations: {}
 replicaCount: 1
 image:

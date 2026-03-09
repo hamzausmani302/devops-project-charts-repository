@@ -12,6 +12,10 @@ spec:
       labels:
         app: {{ include "chart.name" . }}
     spec:
+      imagePullSecrets:
+      {{- range .Values.global.imagePullSecrets }}
+      - {{ . }}
+      {{ end -}}
       containers:
       - name: catalog-service
         image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
