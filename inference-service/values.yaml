@@ -10,3 +10,6 @@ env:
   RABBITMQ_HOST: rabbitmq
   RABBITMQ_PORT: "5672"
   RABBITMQ_TOPIC: orders
+previewServiceEnabled: true
+rollout:
+  autoPromotionEnabled: false

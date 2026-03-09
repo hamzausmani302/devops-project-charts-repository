@@ -1,0 +1,15 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: {{ include "chart.name" . }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  workloadRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: {{ include "chart.name" . }}
+  strategy:
+    blueGreen:
+      activeService: {{ printf "%s-stable" (include "chart.name" .) }}
+      previewService: {{ printf "%s-preview" (include "chart.name" .) }}
+      autoPromotionEnabled: {{ .Values.rollout.autoPromotionEnabled }}

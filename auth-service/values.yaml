@@ -1,4 +1,6 @@
 global:
+  imagePullSecrets:
+  - docker-secret
   ingressAnnotations: {}
 replicaCount: 1
 image:
@@ -11,3 +13,6 @@ env:
   PORT: "8081"
 trafficMode: ingress
 ingressAnnotations: {}
+previewServiceEnabled: true
+rollout:
+  autoPromotionEnabled: false

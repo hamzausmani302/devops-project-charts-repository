@@ -13,4 +13,7 @@ catalogServiceUrl: "http://catalog-service:8000"
 ingressClass: "nginx"
 port: 8080
 trafficMode: "ingress"
+previewServiceEnabled: true
+rollout:
+  autoPromotionEnabled: false
 

@@ -1,16 +1,16 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ printf "inference-service-%s" .Values.global.activeColor }}
+  name: {{ include "chart.name" . }}
 spec:
   replicas: {{ .Values.replicaCount }}
   selector:
     matchLabels:
-      app: {{ printf "inference-service-%s" .Values.global.activeColor }}
+      app: {{ include "chart.name" . }}
   template:
     metadata:
       labels:
-        app: {{ printf "inference-service-%s" .Values.global.activeColor }}
+        app: {{ include "chart.name" . }}
     spec:
       containers:
       - name: inference-service

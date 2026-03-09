@@ -4,7 +4,7 @@
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
-  name: auth-httproute
+  name: {{ include "chart.name" . }}
 spec:
   parentRefs:
   - name: app-gateway
@@ -23,6 +23,10 @@ spec:
           replacePrefixMatch: /
           # Rewrite to /v1/api/instance/foo using the capture group from the match
     backendRefs:
-    - name: {{ printf "auth-service-%s" .Values.global.activeColor }}
+    - name: {{ include "chart.name" . }}-stable
       port: 8081
+      weight: 100
+    - name: {{ include "chart.name" . }}-preview
+      port: 8081
+      weight: 0
 {{- end -}}

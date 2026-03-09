@@ -12,10 +12,11 @@ env:
   RABBITMQ_HOST: rabbitmq
   RABBITMQ_PORT: "5672"
   RABBITMQ_TOPIC: orders
+  AUTH_SERVICE_URL: "http://auth-service:8081"
 
 trafficMode: "ingress"
 
-colorSpecificEnv:
-  AUTH_SERVICE_URL: "http://auth-service-(color):8081"
-
 ingressAnnotations: {}
+previewServiceEnabled: true
+rollout:
+  autoPromotionEnabled: false
