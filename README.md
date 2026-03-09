@@ -1,4 +1,5 @@
 # GenStore Charts Umbrella Repository
+Helm chart for GenStore services
 
 ## Charts lifecycle
 ![alt text](image.png)
