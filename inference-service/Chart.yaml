@@ -2,5 +2,5 @@ apiVersion: v2
 name: inference-service
 description: A very basic Helm chart for inference-service
 type: application
-version: 1.0.1
+version: 1.0.2
 appVersion: "1.0.0"
