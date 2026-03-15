@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: {{ include "chart.name" . }}
 spec:
-  replicas: {{ .Values.replicaCount }}
+  replicas: 0
   selector:
     matchLabels:
       app: {{ include "chart.name" . }}
