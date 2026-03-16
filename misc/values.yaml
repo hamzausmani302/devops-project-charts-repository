@@ -1,13 +1,16 @@
 trafficMode: "ingress" # [ingress, gatewayapi, virtual service[istio specific]]
 
 enableGatewayApi: false
-createGateway: true
+createGateway: false
 mirrorTraffic: {}
 telemetry:
   logging:
     enabled: false
   selectorLabels: {}
   namespace: "default"
+
+gateway:
+  class: "istio"
 
 hostName: "localhost.localdomain"
 virtualservices: []
