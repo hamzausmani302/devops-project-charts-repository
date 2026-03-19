@@ -38,19 +38,16 @@ jobs:
          GH_TOKEN: "${{ secrets.TAG_TOKEN }}"
         run: |
             #!/bin/bash
-            echo "WOrking"
             shopt -s globstar
             mapfile -t services < <(git diff HEAD~1 -- **/Chart.yaml | grep "name:" | grep -oP '(?<=name: )[\w-]+')
-            echo "$services[@]"
             for service in "${services[@]}"; do
                 version=$( git diff HEAD~1 -- $service/Chart.yaml | grep "+version:" | grep -oP '(?<=version: )[\w.-]+')
                 if [ "$version" != "" ]; then
-                    echo "Deployed $service:$version"
+                    echo "Found $service:$version"
                     git tag $service/$version
                     git push --tags
-                    echo "${{ github.repository }}" "\tag = " "$service/$version"
                     PAYLOAD="{\"ref\":\"${{ github.ref_name }}\", \"inputs\": {\"ref_name\":\"${service}/${version}\"}}"
-                    echo "Payload: $PAYLOAD"  # debug
+                    echo "Payload For Workload: $PAYLOAD"  # debug
                     STATUS=$(curl -X POST \
                         -H "Authorization: Bearer ${{ secrets.TAG_TOKEN }}" \
                         -H "Accept: application/vnd.github+json" \
