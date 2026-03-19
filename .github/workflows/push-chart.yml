@@ -11,6 +11,11 @@ on:
         description: "Tag for pipeline (overrides git tag, e.g. auth-service/1.1.0)"
         required: false
         type: string
+      skip_deletion_tag:
+        description: "Skip tag deletion"
+        required: false
+        type: boolean
+        default: true
   push:
     tags:
       - '*/*'
@@ -54,7 +59,7 @@ jobs:
           helm push $SERVICE-$VERSION.tgz oci://168836624397.dkr.ecr.us-east-1.amazonaws.com/helm
       # run step if pipeline step fails
       - name: Delete tags. (This runs on failure OR cancelled)
-        if: (failure() || cancelled()) && inputs.ref_name == ''
+        if: (failure() || cancelled()) && !inputs.skip_deletion_tag
         run: |
           echo "Deleting tag."
           TAG_NAME=${{ inputs.ref_name || github.ref_name }}

@@ -46,7 +46,7 @@ jobs:
                     echo "Found $service:$version"
                     git tag $service/$version
                     git push --tags
-                    PAYLOAD="{\"ref\":\"${{ github.ref_name }}\", \"inputs\": {\"ref_name\":\"${service}/${version}\"}}"
+                    PAYLOAD="{\"ref\":\"${{ github.ref_name }}\", \"inputs\": {\"ref_name\":\"${service}/${version}\", \"skip_deletion_tag\": false }}"
                     echo "Payload For Workload: $PAYLOAD"  # debug
                     STATUS=$(curl -X POST \
                         -H "Authorization: Bearer ${{ secrets.TAG_TOKEN }}" \
