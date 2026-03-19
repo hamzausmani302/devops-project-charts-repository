@@ -26,6 +26,7 @@ jobs:
         shell: bash
         run: |
             #!/bin/bash
+            echo "WOrking"
             shopt -s globstar
             mapfile -t services < <(git diff HEAD~1 -- **/Chart.yaml | grep "name:" | grep -oP '(?<=name: )[\w-]+')
             for service in "${services[@]}"; do
