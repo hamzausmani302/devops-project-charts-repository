@@ -5,7 +5,7 @@ metadata:
 spec:
   replicas: 0
   selector:
-    matchLabels:{
+    matchLabels:
       app: {{ include "chart.name" . }}
   template:
     metadata:
