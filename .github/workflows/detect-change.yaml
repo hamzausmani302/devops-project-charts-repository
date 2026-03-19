@@ -25,6 +25,8 @@ jobs:
       - name: Detect changes
         shell: bash
         run: |
+            #!/bin/bash
+            shopt -s globstar
             mapfile -t services < <(git diff HEAD~1 -- **/Chart.yaml | grep "name:" | grep -oP '(?<=name: )[\w-]+')
             for service in "${services[@]}"; do
             version=$( git diff HEAD~1 -- $service/Chart.yaml | grep "+version:" | grep -oP '(?<=version: )[\w.-]+')
