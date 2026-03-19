@@ -51,5 +51,11 @@ jobs:
           helm package .
           ls
           helm push $SERVICE-$VERSION.tgz oci://168836624397.dkr.ecr.us-east-1.amazonaws.com/helm
-
-          
+      # run step if pipeline step fails
+      - name: Delete tags. (This runs on failure OR cancelled)
+        if: failure() || cancelled()
+        run: |
+          echo "Deleting tag."
+          TAG_NAME=${{ github.ref_name }}
+          git tag -d $TAG_NAME
+          git push --delete origin $TAG_NAME
