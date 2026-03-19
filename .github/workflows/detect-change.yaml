@@ -22,7 +22,8 @@ jobs:
         with:
             fetch-depth: 2
       # Runs a single command using the runners shell
-      - name: Run a one-line script
+      - name: Detect changes
+        shell: bash
         run: |
             mapfile -t services < <(git diff HEAD~1 -- **/Chart.yaml | grep "name:" | grep -oP '(?<=name: )[\w-]+')
             for service in "${services[@]}"; do
