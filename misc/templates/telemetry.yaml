@@ -9,6 +9,8 @@ spec:
   accessLogging:
     - providers:
         - name: envoy
+  {{ if .Values.telemetry.selectorLabels  }}
   selector:
     {{ .Values.telemetry.selectorLabels | toYaml | indent 4 }}
+  {{ end }}
 {{ end }}

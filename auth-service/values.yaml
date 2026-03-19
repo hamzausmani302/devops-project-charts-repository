@@ -15,4 +15,19 @@ trafficMode: ingress
 ingressAnnotations: {}
 previewServiceEnabled: true
 rollout:
+  # "blueGreen" or "canary"
+  strategy: "blueGreen"
+
+  # blueGreen options
   autoPromotionEnabled: false
+
+  # canary options (only used when strategy: canary)
+  canary:
+    maxSurge: "25%"
+    maxUnavailable: 0
+    steps:
+      - setWeight: 20
+      - pause:
+          duration: 30s
+      - setWeight: 50
+      - pause: {}         # manual promotion gate
