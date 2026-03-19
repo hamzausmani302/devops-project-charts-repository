@@ -25,12 +25,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
             fetch-depth: 2
-      # Runs a single command using the runners shell
-    #   - name: Configure git
-    #     run: |
-    #         git remote set-url origin https://x-access-token:${{ secrets.PAT_TOKEN }}@github.com/${{ github.repository }}
-    #         git config user.email "github-actions@github.com"
-    #         git config user.name "github-actions"
+      - name: Configure git for write
+        run: |
+            git remote set-url origin https://x-access-token:${{ secrets.TAG_TOKEN }}@github.com/${{ github.repository }}
+            git config user.email "github-actions@github.com"
+            git config user.name "github-actions"
       - name: Detect changes
         shell: bash
         env:
