@@ -34,7 +34,7 @@ jobs:
                 version=$( git diff HEAD~1 -- $service/Chart.yaml | grep "+version:" | grep -oP '(?<=version: )[\w.-]+')
                 if [ "$version" != "" ]; then
                     echo "Deployed $service:$version"
-                    git tag $service:$version
+                    git tag $service/$version
                     git push origin --tags
                 else
                     echo "No change in version for service $service"
