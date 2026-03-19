@@ -26,10 +26,15 @@ jobs:
         with:
             fetch-depth: 2
       # Runs a single command using the runners shell
+    #   - name: Configure git
+    #     run: |
+    #         git remote set-url origin https://x-access-token:${{ secrets.PAT_TOKEN }}@github.com/${{ github.repository }}
+    #         git config user.email "github-actions@github.com"
+    #         git config user.name "github-actions"
       - name: Detect changes
         shell: bash
         env:
-         GH_TOKEN: "${{ vars.TAG_TOKEN }}"
+         GH_TOKEN: "${{ secrets.TAG_TOKEN }}"
         run: |
             #!/bin/bash
             echo "WOrking"
