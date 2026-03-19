@@ -63,5 +63,4 @@ jobs:
         run: |
           echo "Deleting tag."
           TAG_NAME=${{ inputs.ref_name || github.ref_name }}
-          git tag -d $TAG_NAME
           git push --delete origin $TAG_NAME
