@@ -26,10 +26,12 @@ jobs:
         with:
             fetch-depth: 2
       - name: Configure git for write
+        shell: bash
         run: |
             git remote set-url origin https://x-access-token:${{ secrets.TAG_TOKEN }}@github.com/${{ github.repository }}
             git config user.email "github-actions@github.com"
             git config user.name "github-actions"
+            echo "Configured git profile"
       - name: Detect changes
         shell: bash
         env:
@@ -45,7 +47,7 @@ jobs:
                 if [ "$version" != "" ]; then
                     echo "Deployed $service:$version"
                     git tag $service/$version
-                    git push origin --tags
+                    git push --tags
                 else
                     echo "No change in version for service $service"
                 fi
