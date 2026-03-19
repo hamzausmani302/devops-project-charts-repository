@@ -49,12 +49,15 @@ jobs:
                     git tag $service/$version
                     git push --tags
                     echo "${{ github.repository }}" "\tag = " "$service/$version"
-                    curl -X POST \
-                    -H "Authorization: Bearer ${{ secrets.TAG_TOKEN }}" \
-                    -H "Accept: application/vnd.github+json" \
-                    https://api.github.com/repos/${{ github.repository }}/actions/workflows/push-chart.yml/dispatches \
-                    -d '{"ref":"${{ github.ref_name }}", "inputs": { "ref_name": "$service/$version" }}'
-
+                    PAYLOAD="{\"ref\":\"${{ github.ref_name }}\", \"inputs\": {\"ref_name\":\"${service}/${version}\"}}"
+                    echo "Payload: $PAYLOAD"  # debug
+                    STATUS=$(curl -X POST \
+                        -H "Authorization: Bearer ${{ secrets.TAG_TOKEN }}" \
+                        -H "Accept: application/vnd.github+json" \
+                        -o /dev/null -w "%{http_code}" \
+                        https://api.github.com/repos/${{ github.repository }}/actions/workflows/push-chart.yml/dispatches \
+                        -d "$PAYLOAD")
+                    echo "Status: $STATUS"
                 else
                     echo "No change in version for service $service"
                 fi
