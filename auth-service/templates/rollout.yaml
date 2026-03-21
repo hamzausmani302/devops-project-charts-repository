@@ -16,9 +16,7 @@ spec:
       activeService: {{ printf "%s-stable" (include "chart.name" .) }}
       previewService: {{ printf "%s-preview" (include "chart.name" .) }}
       autoPromotionEnabled: {{ .Values.rollout.autoPromotionEnabled }}
-      scaleDownDelaySeconds: 0
-      scaleDown: onsuccess
-
+      
     {{- else if eq .Values.rollout.strategy "canary" }}
     # ── Canary ──────────────────────────────────────────────────────────────────
     canary:

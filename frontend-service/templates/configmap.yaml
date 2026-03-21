@@ -7,4 +7,5 @@ data:
     window.__ENV__ = {
         AUTH_SERVICE_URL: {{ .Values.authServiceUrl | quote }},
         CATALOG_SERVICE_URL: {{ .Values.catalogServiceUrl | quote }}
+        VERSION_PATH: {{ .Values.versionUrl | quote }}
     };
