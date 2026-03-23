@@ -6,8 +6,16 @@ metadata:
 spec:
   hosts:
   - {{ include "chart.name" . }}
+  - localhost.localdomain
+  gateways:
+  - app-gateway
+  - mesh
   http:
-  - route:
+  - name: primary
+    match:
+    - uri:
+        prefix: /ui
+    route:
     - destination:
         host: {{ printf "%s-stable" (include "chart.name" .) }}
         port:
