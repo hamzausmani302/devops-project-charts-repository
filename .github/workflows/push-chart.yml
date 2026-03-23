@@ -1,7 +1,7 @@
 # This is a basic workflow to help you get started with Actions
 
-name: Tag Charts and Push to ECR
-
+name: "Tag Charts and Push to ECR"
+run-name: "Tag Charts and Push to ECR - ${{ inputs.ref_name || github.ref_name }}"
 # Controls when the workflow will run
 on:
   # Triggers the workflow on push or pull request events but only for the "main" branch
