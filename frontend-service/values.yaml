@@ -14,7 +14,7 @@ catalogServiceUrl: "http://catalog-service:8000"
 ingressClass: "nginx"
 port: 8080
 trafficMode: "ingress"
-versionUrl: "localhost.localdomain/ui/.ver"
+versionUrl: "http://localhost.localdomain/ui/.ver"
 
 previewServiceEnabled: true
 rollout:
