@@ -7,8 +7,8 @@ metadata:
   namespace: istio-system
 spec:
   selector:
-    app: istio-ingress
-    istio: ingress 
+    app: istio-ingressgateway
+    istio: ingressgateway
   servers:
   - port:
       number: 80
