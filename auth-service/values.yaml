@@ -12,6 +12,9 @@ service:
 env:
   PORT: "8081"
 trafficMode: ingress
+virtualservice:
+  gateways:
+    - app-gateway
 ingressAnnotations: {}
 previewServiceEnabled: true
 rollout:

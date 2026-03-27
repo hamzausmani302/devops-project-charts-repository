@@ -16,6 +16,9 @@ env:
   AUTH_SERVICE_URL: "http://auth-service:8081"
 
 trafficMode: "ingress"
+virtualservice:
+  gateways:
+    - app-gateway
 
 ingressAnnotations: {}
 previewServiceEnabled: true

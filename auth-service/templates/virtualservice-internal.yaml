@@ -8,8 +8,10 @@ spec:
   - {{ include "chart.name" . }}
   - localhost.localdomain
   gateways:
-  - app-gateway
   - mesh
+{{- range .Values.virtualservice.gateways }}
+  - {{ . }}
+{{- end }}
   http:
   - name: primary
     match:
