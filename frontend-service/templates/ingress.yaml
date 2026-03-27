@@ -20,7 +20,7 @@ spec:
             pathType: ImplementationSpecific
             backend:
               service:
-                name: {{ printf "frontend-service-%s" .Values.global.activeColor }}
+                name: {{ printf "frontend-service"  }}
                 port:
                   number: {{ .Values.service.port | default 8080 }}
 {{- end }}

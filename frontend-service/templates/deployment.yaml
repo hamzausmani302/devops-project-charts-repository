@@ -19,7 +19,7 @@ spec:
       volumes:
       - name: env-volume
         configMap:
-          name: frontend-env-{{ .Values.global.activeColor }}
+          name: frontend-env
       containers:
       - name: frontend-service
         image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
