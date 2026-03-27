@@ -8,7 +8,6 @@ spec:
   - {{ include "chart.name" . }}
   - localhost.localdomain
   gateways:
-  - mesh
 {{- range .Values.virtualservice.gateways }}
   - {{ . }}
 {{- end }}
@@ -17,6 +16,8 @@ spec:
     match:
     - uri:
         prefix: /ui
+    rewrite:
+      uri: "/"
     route:
     - destination:
         host: {{ printf "%s-stable" (include "chart.name" .) }}
