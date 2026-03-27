@@ -15,7 +15,7 @@ spec:
   - name: primary
     match:
     - uri:
-        prefix: /ui
+        prefix: /inference-service
     rewrite:
       uri: "/"
     
