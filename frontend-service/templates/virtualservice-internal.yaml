@@ -5,6 +5,7 @@ metadata:
   name: {{ printf "%s-internal" (include "chart.name" .) }}
 spec:
   hosts:
+  - {{ include "chart.name" . }}
   - localhost.localdomain
   gateways:
   - mesh
