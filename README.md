@@ -377,16 +377,20 @@ dependencies:
 ## Adding or Modifying a Chart
 
 ### Add a New Service Chart
+1. Create an ECR Repositor for the given service
+```bash
+aws ecr get-login-password --region <REGION> | helm registry login --username AWS --password-stdin <ACCOUNT_ID>.dkr.ecr.<REGION>.amazonaws.com
+```
 
-1. Copy an existing service chart directory as a template:
+2. Copy an existing service chart directory as a template:
    ```bash
    cp -r auth-service my-new-service
    ```
-2. Update `my-new-service/Chart.yaml` with the correct name and version `0.1.0`
-3. Update `my-new-service/values.yaml` with the service's defaults
-4. Add the new chart as a dependency in the root `Chart.yaml` (umbrella)
-5. Run `helm lint ./my-new-service/` to validate
-6. Commit and push — CI will detect the new `Chart.yaml` and publish to ECR
+3. Update `my-new-service/Chart.yaml` with the correct name and version `0.1.0`
+4. Update `my-new-service/values.yaml` with the service's defaults
+5. Add the new chart as a dependency in the root `Chart.yaml` (umbrella)
+6. Run `helm lint ./my-new-service/` to validate
+7. Commit and push — CI will detect the new `Chart.yaml` and publish to ECR
 
 ### Releasing a Chart Update
 
