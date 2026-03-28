@@ -1,0 +1,33 @@
+{{- if or (eq .Values.trafficMode "virtualservice") }}
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: {{ printf "%s-internal" (include "chart.name" .) }}
+spec:
+  hosts:
+  - {{ include "chart.name" . }}
+  - localhost.localdomain
+  gateways:
+{{- range .Values.virtualservice.gateways }}
+  - {{ . }}
+{{- end }}
+  http:
+  - name: primary
+    match:
+    - uri:
+        prefix: /auth-service/
+    rewrite:
+      uri: "/"
+    
+    route:
+    - destination:
+        host: {{ printf "%s-stable" (include "chart.name" .) }}
+        port:
+          number: {{ .Values.service.port }}
+      weight: 100
+    - destination:
+        host: {{ printf "%s-preview" (include "chart.name" .) }}
+        port:
+          number: {{ .Values.service.port }}
+      weight: 0
+{{- end }}

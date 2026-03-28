@@ -1,8 +1,10 @@
 global:
+  imagePullSecrets:
+  - docker-secret
   ingressAnnotations: {}
 replicaCount: 1
 image:
-  repository: auth-service
+  repository: hamzausmani021/auth-service
   tag: "1.0.0"
 service:
   type: ClusterIP
@@ -10,4 +12,25 @@ service:
 env:
   PORT: "8081"
 trafficMode: ingress
+virtualservice:
+  gateways:
+    - app-gateway
 ingressAnnotations: {}
+previewServiceEnabled: true
+rollout:
+  # "blueGreen" or "canary"
+  strategy: "blueGreen"
+
+  # blueGreen options
+  autoPromotionEnabled: false
+
+  # canary options (only used when strategy: canary)
+  canary:
+    maxSurge: "25%"
+    maxUnavailable: 0
+    steps:
+      - setWeight: 20
+      - pause:
+          duration: 30s
+      - setWeight: 50
+      - pause: {}         # manual promotion gate

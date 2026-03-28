@@ -1,22 +1,25 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ printf "frontend-service-%s" .Values.global.activeColor }}
+  name: {{ include "chart.name" . }}
 spec:
-  replicas: {{ .Values.replicaCount }}
+  replicas: 0
   selector:
     matchLabels:
-      app: {{ printf "frontend-service-%s" .Values.global.activeColor }}
+      app: {{ include "chart.name" . }}
   template:
     metadata:
       labels:
-        app: {{ printf "frontend-service-%s" .Values.global.activeColor }}
+        app: {{ include "chart.name" . }}
     spec:
+      imagePullSecrets:
+      {{- range .Values.global.imagePullSecrets }}
+      - name: {{ . }}
+      {{ end -}}
       volumes:
       - name: env-volume
         configMap:
-          name: frontend-env-{{ .Values.global.activeColor }}
-    
+          name: frontend-env
       containers:
       - name: frontend-service
         image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"

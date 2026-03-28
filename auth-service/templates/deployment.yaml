@@ -1,19 +1,23 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ printf "auth-service-%s" .Values.global.activeColor }}
+  name: {{ include "chart.name" . }}
 spec:
-  replicas: {{ .Values.replicaCount }}
+  replicas: 0
   selector:
     matchLabels:
-      app: {{ printf "auth-service-%s" .Values.global.activeColor }}
+      app: {{ include "chart.name" . }}
   template:
     metadata:
       labels:
-        app: {{ printf "auth-service-%s" .Values.global.activeColor }}
+        app: {{ include "chart.name" . }}
     spec:
+      imagePullSecrets: 
+      {{- range .Values.global.imagePullSecrets }}
+      - name: {{ . }}
+      {{ end -}}
       containers:
-      - name: auth-service
+      - name: {{ include "chart.name" . }}
         image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
         ports:
         - containerPort: {{ .Values.service.port }}

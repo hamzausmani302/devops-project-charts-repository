@@ -1,8 +1,9 @@
 global:
+  imagePullSecrets: []
   ingressAnnotations: {}
 replicaCount: 1
 image:
-  repository: frontend-service
+  repository: hamzausmani021/frontend-service
   tag: "1.0.0"
 service:
   type: ClusterIP
@@ -13,4 +14,27 @@ catalogServiceUrl: "http://catalog-service:8000"
 ingressClass: "nginx"
 port: 8080
 trafficMode: "ingress"
+virtualservice:
+  gateways:
+    - app-gateway
+versionUrl: "http://localhost.localdomain/ui/.ver"
+
+previewServiceEnabled: true
+rollout:
+  # "blueGreen" or "canary"
+  strategy: "blueGreen"
+
+  # blueGreen options
+  autoPromotionEnabled: false
+
+  # canary options (only used when strategy: canary)
+  canary:
+    maxSurge: "25%"
+    maxUnavailable: 0
+    steps:
+      - setWeight: 20
+      - pause:
+          duration: 30s
+      - setWeight: 50
+      - pause: {}         # manual promotion gate
 

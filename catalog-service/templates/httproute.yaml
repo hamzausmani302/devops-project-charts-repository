@@ -23,6 +23,10 @@ spec:
           replacePrefixMatch: /
           # Rewrite to /v1/api/instance/foo using the capture group from the match
     backendRefs:
-    - name: {{ printf "catalog-service-%s" .Values.global.activeColor }}
+    - name: {{ printf "%s-stable" (include "chart.name" .) }}
       port: 8000
+      weight: 100
+    - name: {{ printf "%s-preview" (include "chart.name" .) }}
+      port: 8000
+      weight: 0
 {{- end -}}

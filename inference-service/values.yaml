@@ -1,7 +1,8 @@
-global: {}
+global:
+  imagePullSecrets: []
 replicaCount: 1
 image:
-  repository: inference-service
+  repository: hamzausmani021/inference-service
   tag: "1.0.0"
 service:
   type: ClusterIP
@@ -10,3 +11,26 @@ env:
   RABBITMQ_HOST: rabbitmq
   RABBITMQ_PORT: "5672"
   RABBITMQ_TOPIC: orders
+previewServiceEnabled: true
+trafficMode: "ingress"
+virtualservice:
+  gateways:
+    - app-gateway
+
+rollout:
+  # "blueGreen" or "canary"
+  strategy: "blueGreen"
+
+  # blueGreen options
+  autoPromotionEnabled: false
+
+  # canary options (only used when strategy: canary)
+  canary:
+    maxSurge: "25%"
+    maxUnavailable: 0
+    steps:
+      - setWeight: 20
+      - pause:
+          duration: 30s
+      - setWeight: 50
+      - pause: {}         # manual promotion gate

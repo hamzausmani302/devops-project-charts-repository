@@ -1,0 +1,48 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: {{ include "chart.name" . }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  workloadRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: {{ include "chart.name" . }}
+  strategy:
+
+    {{- if eq .Values.rollout.strategy "blueGreen" }}
+    # ── Blue-Green ──────────────────────────────────────────────────────────────
+    blueGreen:
+      activeService: {{ printf "%s-stable" (include "chart.name" .) }}
+      previewService: {{ printf "%s-preview" (include "chart.name" .) }}
+      autoPromotionEnabled: {{ .Values.rollout.autoPromotionEnabled }}
+      
+    {{- else if eq .Values.rollout.strategy "canary" }}
+    # ── Canary ──────────────────────────────────────────────────────────────────
+    canary:
+      stableService: {{ printf "%s-stable" (include "chart.name" .) }}
+      canaryService: {{ printf "%s-preview" (include "chart.name" .) }}
+      maxSurge: {{ .Values.rollout.canary.maxSurge | default "25%" }}
+      maxUnavailable: {{ .Values.rollout.canary.maxUnavailable | default 0 }}
+
+      # ── Traffic routing backend (choose via .Values.trafficMode) ───────────
+      {{- if eq .Values.trafficMode "virtualservice" }}
+      trafficRouting:
+        istio:
+          virtualService:
+            name: {{ printf "%s-internal" (include "chart.name" .) }}
+            routes:
+              - primary
+      {{- else if eq .Values.trafficMode "gatewayapi" }}
+      trafficRouting:
+        plugins:
+          argoproj-labs/gatewayAPI:
+            httpRoute: inference-httproute
+            namespace: {{ .Release.Namespace }}
+      {{- end }}
+      # ── (no trafficRouting block = plain replica-based canary for ingress) ──
+
+      steps:
+        {{- toYaml .Values.rollout.canary.steps | nindent 8 }}
+
+    {{- end }}

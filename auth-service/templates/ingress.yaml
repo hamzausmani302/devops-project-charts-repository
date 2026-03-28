@@ -19,7 +19,7 @@ spec:
             pathType: ImplementationSpecific
             backend:
               service:
-                name: {{ printf "auth-service-%s" .Values.global.activeColor }}
+                name: {{ include "chart.name" . }}-preview
                 port:
                   number: {{ .Values.service.port | default 8081  }}
 {{- end }}

@@ -1,14 +1,14 @@
 {{- $gatewayType := .Values.trafficMode | default "ingress"  }}
-{{ if eq $gatewayType "virtualservice" }}
+{{ if and  (eq $gatewayType "virtualservice") (.Values.createGateway )  -}}
 apiVersion: networking.istio.io/v1
 kind: Gateway
 metadata:
   name: istio-gateway
-  namespace: default
+  namespace: istio-system
 spec:
   selector:
-    app: istio-ingress
-    istio: ingress 
+    app: istio-ingressgateway
+    istio: ingressgateway
   servers:
   - port:
       number: 80
@@ -18,7 +18,6 @@ spec:
     - localhost.localdomain
     tls:
       httpsRedirect: false 
-
 {{ end }}
 
 ---
@@ -30,7 +29,7 @@ kind: Gateway
 metadata:
   name: app-gateway
 spec:
-  gatewayClassName: istio
+  gatewayClassName: {{ .Values.gateway.class }}
   listeners:
   - name: http
     hostname: "localhost.localdomain"

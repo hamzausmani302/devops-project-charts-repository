@@ -1,6 +1,7 @@
 trafficMode: "ingress" # [ingress, gatewayapi, virtual service[istio specific]]
 
 enableGatewayApi: false
+createGateway: false
 mirrorTraffic: {}
 telemetry:
   logging:
@@ -8,12 +9,17 @@ telemetry:
   selectorLabels: {}
   namespace: "default"
 
+gateway:
+  class: "istio"
+
 hostName: "localhost.localdomain"
 virtualservices: []
 # - additionalHosts: []
 #   name: ""
 #   gateways: [istio-gateway]
-#   matchString: "REGEX_TO_MATCH"
+#   matchBlock:
+    # - uri:
+    #     regex: {{ $vs.matchString }}
 #   rewriteString: "REWRITE" 
 #   destination:
 #   - port: 80

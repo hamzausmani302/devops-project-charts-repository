@@ -7,30 +7,55 @@ on:
   # Triggers the workflow on push or pull request events but only for the "main" branch
   push:
     branches:
-    - "*"
+    - "**"
 
+        
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
   # This workflow contains a single job called "build"
-  build:
+  remediate-change:
     # The type of runner that the job will run on
     runs-on: ubuntu-latest
+    permissions:
+        contents: write
+        actions: write
     
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:      
       - uses: actions/checkout@v4
-      # Runs a single command using the runners shell
-      - name: Run a one-line script
+        with:
+            fetch-depth: 2
+      - name: Configure git for write
+        shell: bash
         run: |
+            git remote set-url origin https://x-access-token:${{ secrets.TAG_TOKEN }}@github.com/${{ github.repository }}
+            git config user.email "github-actions@github.com"
+            git config user.name "github-actions"
+            echo "Configured git profile"
+      - name: Detect changes
+        shell: bash
+        env:
+         GH_TOKEN: "${{ secrets.TAG_TOKEN }}"
+        run: |
+            #!/bin/bash
+            shopt -s globstar
             mapfile -t services < <(git diff HEAD~1 -- **/Chart.yaml | grep "name:" | grep -oP '(?<=name: )[\w-]+')
             for service in "${services[@]}"; do
-            version=$( git diff HEAD~1 -- $service/Chart.yaml | grep "+version:" | grep -oP '(?<=version: )[\w.-]+')
-            if [ "$version" != "" ]; then
-                # tag the chart and trigger pipeline
-                echo "Deployed $service:$version"
-                git tag $service:$version
-                git push origin --tags
-            else
-                echo "No change in version for service $service"
-            fi
+                version=$( git diff HEAD~1 -- $service/Chart.yaml | grep "+version:" | grep -oP '(?<=version: )[\w.-]+')
+                if [ "$version" != "" ]; then
+                    echo "Found $service:$version"
+                    git tag $service/$version
+                    git push --tags
+                    PAYLOAD="{\"ref\":\"${{ github.ref_name }}\", \"inputs\": {\"ref_name\":\"${service}/${version}\", \"skip_deletion_tag\": false }}"
+                    echo "Payload For Workload: $PAYLOAD"  # debug
+                    STATUS=$(curl -X POST \
+                        -H "Authorization: Bearer ${{ secrets.TAG_TOKEN }}" \
+                        -H "Accept: application/vnd.github+json" \
+                        -o /dev/null -w "%{http_code}" \
+                        https://api.github.com/repos/${{ github.repository }}/actions/workflows/push-chart.yml/dispatches \
+                        -d "$PAYLOAD")
+                    echo "Status: $STATUS"
+                else
+                    echo "No change in version for service $service"
+                fi
             done
