@@ -1,0 +1,31 @@
+{{- if .Values.networking.enabled }}
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: networking
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: {{ .Values.project }}
+  source:
+    repoURL: {{ .Values.networking.repoURL }}
+    chart: {{ .Values.networking.chart }}
+    targetRevision: {{ .Values.networking.version }}
+    helm:
+      values: |
+        project: {{ .Values.project }}
+        destination:
+          server: {{ .Values.destination.server }}
+  destination:
+    server: {{ .Values.destination.server }}
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - ServerSideApply=true
+{{- end }}

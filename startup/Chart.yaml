@@ -1,0 +1,5 @@
+apiVersion: v2
+name: startup
+description: ArgoCD Applications for cluster bootstrap (cert-manager, networking, etc.)
+type: application
+version: 0.1.0

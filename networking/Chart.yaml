@@ -1,0 +1,5 @@
+apiVersion: v2
+name: networking
+description: ArgoCD Applications for cluster networking (Istio stack)
+type: application
+version: 0.1.0

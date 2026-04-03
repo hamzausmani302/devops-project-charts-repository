@@ -1,0 +1,10 @@
+project: gen-project
+
+destination:
+  server: https://kubernetes.default.svc
+
+istio:
+  version: "1.24.3"
+  namespace: istio-system
+  ingressgateway:
+    serviceType: LoadBalancer
