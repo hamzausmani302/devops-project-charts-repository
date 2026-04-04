@@ -10,6 +10,6 @@ certManager:
 
 networking:
   enabled: true
-  repoURL: oci://168836624397.dkr.ecr.us-east-1.amazonaws.com/helm
+  repoURL: 168836624397.dkr.ecr.us-east-1.amazonaws.com/helm
   chart: networking
   version: "0.1.0"
