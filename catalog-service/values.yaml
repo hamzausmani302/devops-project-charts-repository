@@ -15,6 +15,9 @@ env:
   RABBITMQ_TOPIC: orders
   AUTH_SERVICE_URL: "http://auth-service:8081"
 
+additionalDomains:
+  - test.id3.ai
+  - localhost.localdomain
 trafficMode: "ingress"
 virtualservice:
   gateways:

@@ -12,6 +12,9 @@ env:
   RABBITMQ_PORT: "5672"
   RABBITMQ_TOPIC: orders
 previewServiceEnabled: true
+additionalDomains:
+  - test.id3.ai
+  - localhost.localdomain
 trafficMode: "ingress"
 virtualservice:
   gateways:

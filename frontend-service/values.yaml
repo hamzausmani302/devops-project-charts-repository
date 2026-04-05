@@ -13,11 +13,14 @@ authServiceUrl: "http://auth-service:8081"
 catalogServiceUrl: "http://catalog-service:8000"
 ingressClass: "nginx"
 port: 8080
+additionalDomains:
+  - test.id3.ai
+  - localhost.localdomain
 trafficMode: "ingress"
 virtualservice:
   gateways:
     - app-gateway
-versionUrl: "http://localhost.localdomain/ui/.ver"
+versionUrl: "http://test.id3.ai/ui/.ver"
 
 previewServiceEnabled: true
 rollout:

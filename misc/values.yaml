@@ -12,7 +12,13 @@ telemetry:
 gateway:
   class: "istio"
 
-hostName: "localhost.localdomain"
+additionalDomains:
+  - test.id3.ai
+  - localhost.localdomain
+
+tls:
+  enabled: false
+  credentialName: ""  # name of the Secret created by cert-manager
 virtualservices: []
 # - additionalHosts: []
 #   name: ""

@@ -15,9 +15,24 @@ spec:
       name: http
       protocol: HTTP
     hosts:
-    - localhost.localdomain
+{{- range .Values.additionalDomains }}
+    - {{ . }}
+{{- end }}
     tls:
-      httpsRedirect: false 
+      httpsRedirect: {{ .Values.tls.enabled | default false }}
+  {{- if .Values.tls.enabled }}
+  - port:
+      number: 443
+      name: https
+      protocol: HTTPS
+    hosts:
+{{- range .Values.additionalDomains }}
+    - {{ . }}
+{{- end }}
+    tls:
+      mode: SIMPLE
+      credentialName: {{ .Values.tls.credentialName }}
+  {{- end }}
 {{ end }}
 
 ---
@@ -31,8 +46,10 @@ metadata:
 spec:
   gatewayClassName: {{ .Values.gateway.class }}
   listeners:
-  - name: http
-    hostname: "localhost.localdomain"
+{{- range .Values.additionalDomains }}
+  - name: http-{{ . | replace "." "-" }}
+    hostname: "{{ . }}"
     protocol: HTTP
     port: 80
+{{- end }}
 {{ end }}

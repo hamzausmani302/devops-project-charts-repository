@@ -6,7 +6,9 @@ metadata:
 spec:
   hosts:
   - {{ include "chart.name" . }}
-  - localhost.localdomain
+{{- range .Values.additionalDomains }}
+  - {{ . }}
+{{- end }}
   gateways:
 {{- range .Values.virtualservice.gateways }}
   - {{ . }}

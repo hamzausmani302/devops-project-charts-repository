@@ -9,7 +9,9 @@ spec:
   parentRefs:
   - name: app-gateway
   hostnames:
-  - localhost.localdomain
+{{- range .Values.additionalDomains }}
+  - {{ . }}
+{{- end }}
   rules:
   - matches:
     - path:
