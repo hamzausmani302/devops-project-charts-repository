@@ -18,6 +18,26 @@ spec:
       values: |
         service:
           type: {{ .Values.istio.ingressgateway.serviceType }}
+          ports:
+            - name: status-port
+              nodePort: 31308
+              port: 15021
+              protocol: TCP
+              targetPort: 15021
+            - name: http2
+              nodePort: 31273
+              port: 80
+              protocol: TCP
+              targetPort: 80
+            - name: https
+              nodePort: 31184
+              port: 443
+              protocol: TCP
+              targetPort: 443
+
+            {{- if .Values.additionalPorts }}
+            {{- toYaml .Values.additionalPorts | nindent 12 }}
+            {{- end }}
         labels:
           istio: ingressgateway
   destination:

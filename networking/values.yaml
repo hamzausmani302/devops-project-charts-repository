@@ -8,3 +8,9 @@ istio:
   namespace: istio-system
   ingressgateway:
     serviceType: LoadBalancer
+
+additionalPorts:
+  - name: metrics-prometheus
+    port: 15090
+    protocol: TCP
+    targetPort: 15090
