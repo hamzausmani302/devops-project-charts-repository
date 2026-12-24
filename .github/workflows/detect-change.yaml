@@ -28,18 +28,18 @@ jobs:
       - name: Configure git for write
         shell: bash
         run: |
-            git remote set-url origin https://x-access-token:${{ secrets.TAG_TOKEN }}@github.com/${{ github.repository }}
             git config user.email "github-actions@github.com"
             git config user.name "github-actions"
             echo "Configured git profile"
       - name: Detect changes
         shell: bash
         env:
-         GH_TOKEN: "${{ secrets.TAG_TOKEN }}"
+         GH_TOKEN: "${{ github.token }}"
         run: |
             #!/bin/bash
             shopt -s globstar
             mapfile -t services < <(git diff HEAD~1 -- **/Chart.yaml | grep "name:" | grep -oP '(?<=name: )[\w-]+')
+            failed=0
             for service in "${services[@]}"; do
                 version=$( git diff HEAD~1 -- $service/Chart.yaml | grep "+version:" | grep -oP '(?<=version: )[\w.-]+')
                 if [ "$version" != "" ]; then
@@ -48,14 +48,20 @@ jobs:
                     git push --tags
                     PAYLOAD="{\"ref\":\"${{ github.ref_name }}\", \"inputs\": {\"ref_name\":\"${service}/${version}\", \"skip_deletion_tag\": false }}"
                     echo "Payload For Workload: $PAYLOAD"  # debug
-                    STATUS=$(curl -X POST \
-                        -H "Authorization: Bearer ${{ secrets.TAG_TOKEN }}" \
+                    STATUS=$(curl -sS -X POST \
+                        -H "Authorization: Bearer $GH_TOKEN" \
                         -H "Accept: application/vnd.github+json" \
-                        -o /dev/null -w "%{http_code}" \
+                        -o response.json -w "%{http_code}" \
                         https://api.github.com/repos/${{ github.repository }}/actions/workflows/push-chart.yml/dispatches \
                         -d "$PAYLOAD")
                     echo "Status: $STATUS"
+                    if [[ "$STATUS" != 2* ]]; then
+                        echo "::error::Failed to trigger push-chart.yml for $service/$version (HTTP $STATUS)"
+                        cat response.json
+                        failed=1
+                    fi
                 else
                     echo "No change in version for service $service"
                 fi
             done
+            exit $failed
