@@ -14,6 +14,26 @@ env:
   RABBITMQ_PORT: "5672"
   RABBITMQ_TOPIC: orders
   AUTH_SERVICE_URL: "http://auth-service:8081"
+# More environment variables for the service and its init containers, as a standard Kubernetes env list. Unlike
+# "env", entries can read Secrets and ConfigMaps. Do not repeat a name that is
+# already set by the chart.
+#   - name: LOG_LEVEL
+#     value: "debug"
+#   - name: API_KEY
+#     valueFrom:
+#       secretKeyRef:
+#         name: my-secret
+#         key: api-key
+additionalEnv: []
+# PostgreSQL connection. Needs image tag 1.4.0 or newer. The Secret must already
+# exist and hold the password under the key "password".
+database:
+  enabled: false
+  host: postgres-rw
+  port: 5432
+  name: catalog_db
+  user: catalog_service
+  existingSecret: catalog-service-db
 
 additionalDomains:
   - test.id3.ai

@@ -15,7 +15,7 @@ spec:
       imagePullSecrets:
       {{- range .Values.global.imagePullSecrets }}
       - name: {{ . }}
-      {{ end -}}
+      {{- end }}
       volumes:
       - name: env-volume
         configMap:
@@ -34,3 +34,6 @@ spec:
         - name: {{ $k }}
           value: {{ printf "%q" $v }}
 {{- end }}
+        {{- with .Values.additionalEnv }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}

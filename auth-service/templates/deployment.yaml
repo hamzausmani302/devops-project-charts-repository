@@ -11,11 +11,49 @@ spec:
     metadata:
       labels:
         app: {{ include "chart.name" . }}
+      {{- if .Values.database.enabled }}
+      annotations:
+        # The migrations run before the Istio sidecar is up, so connections to
+        # the database must bypass it.
+        traffic.sidecar.istio.io/excludeOutboundPorts: {{ .Values.database.port | quote }}
+      {{- end }}
     spec:
       imagePullSecrets: 
       {{- range .Values.global.imagePullSecrets }}
       - name: {{ . }}
-      {{ end -}}
+      {{- end }}
+      {{- if .Values.database.enabled }}
+      initContainers:
+      - name: migrate
+        image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+        command: ["alembic", "upgrade", "head"]
+        env:
+{{- range $k,$v := .Values.env }}
+        - name: {{ $k }}
+          value: {{ printf "%q" $v }}
+{{- end }}
+        {{- with .Values.additionalEnv }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+        {{- include "chart.databaseEnv" . | nindent 8 }}
+      {{- if .Values.database.seedDemoUsers }}
+      # Runs after "migrate". Users that already exist are left unchanged.
+      - name: seed
+        image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+        command: ["python", "seed.py"]
+        env:
+{{- range $k,$v := .Values.env }}
+        - name: {{ $k }}
+          value: {{ printf "%q" $v }}
+{{- end }}
+        {{- with .Values.additionalEnv }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+        {{- include "chart.databaseEnv" . | nindent 8 }}
+        - name: SEED_DEMO_USERS
+          value: "true"
+      {{- end }}
+      {{- end }}
       containers:
       - name: {{ include "chart.name" . }}
         image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
@@ -26,3 +64,9 @@ spec:
         - name: {{ $k }}
           value: {{ printf "%q" $v }}
 {{- end }}
+        {{- with .Values.additionalEnv }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+        {{- if .Values.database.enabled }}
+        {{- include "chart.databaseEnv" . | nindent 8 }}
+        {{- end }}

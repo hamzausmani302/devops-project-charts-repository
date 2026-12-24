@@ -11,6 +11,30 @@ service:
   port: 8081
 env:
   PORT: "8081"
+  TOKEN_EXPIRY_HOURS: "1"  # how long a login stays valid
+# More environment variables for the service and its init containers, as a standard Kubernetes env list. Unlike
+# "env", entries can read Secrets and ConfigMaps. Do not repeat a name that is
+# already set by the chart.
+#   - name: LOG_LEVEL
+#     value: "debug"
+#   - name: API_KEY
+#     valueFrom:
+#       secretKeyRef:
+#         name: my-secret
+#         key: api-key
+additionalEnv: []
+# PostgreSQL connection. Needs image tag 1.3.0 or newer. The Secret must already
+# exist and hold the password under the key "password".
+database:
+  enabled: false
+  host: postgres-rw
+  port: 5432
+  name: auth_db
+  user: auth_service
+  existingSecret: auth-service-db
+  # Adds an init container that runs seed.py, which creates demo logins with
+  # publicly known passwords
+  seedDemoUsers: false
 additionalDomains:
   - test.id3.ai
   - localhost.localdomain

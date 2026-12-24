@@ -18,6 +18,10 @@ spec:
         ports:
         - containerPort: {{ .Values.service.amqpPort }}
         - containerPort: {{ .Values.service.managementPort }}
+        {{- with .Values.additionalEnv }}
+        env:
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
         volumeMounts:
         - name: rabbitmq-data
           mountPath: /var/lib/rabbitmq

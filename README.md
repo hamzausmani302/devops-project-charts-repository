@@ -71,11 +71,11 @@ charts-repository/
 
 | Chart | Current Version | Image | Notes |
 |-------|----------------|-------|-------|
-| `auth-service` | 1.1.8 | `hamzausmani021/auth-service` | Blue-green default |
-| `catalog-service` | 1.1.8 | `hamzausmani021/catalog-service` | Blue-green default |
-| `frontend-service` | 1.1.12 | `hamzausmani021/frontend-service` | ConfigMap for env injection |
-| `inference-service` | 1.1.7 | `hamzausmani021/inference-service` | No external ingress |
-| `rabbitmq` | 1.0.1 | `rabbitmq:management-alpine` | AMQP + Management UI |
+| `auth-service` | 1.2.0 | `hamzausmani021/auth-service` | Blue-green default |
+| `catalog-service` | 1.2.0 | `hamzausmani021/catalog-service` | Blue-green default |
+| `frontend-service` | 1.2.0 | `hamzausmani021/frontend-service` | ConfigMap for env injection |
+| `inference-service` | 1.2.0 | `hamzausmani021/inference-service` | No external ingress |
+| `rabbitmq` | 1.1.0 | `rabbitmq:4.2.9-management-alpine` | AMQP + Management UI |
 | `misc` | 0.1.3 | — | Gateway, GatewayClass, Telemetry |
 | `app-umbrella` | 0.1.0 | — | Umbrella chart (this repo root) |
 
@@ -132,6 +132,13 @@ service:
 
 env: {}                     # Key-value pairs injected as container env vars
 
+additionalEnv: []           # Standard Kubernetes env list, can read Secrets and ConfigMaps:
+#  - name: API_KEY          # (also available in the rabbitmq chart)
+#    valueFrom:
+#      secretKeyRef:
+#        name: my-secret
+#        key: api-key
+
 global:
   imagePullSecrets: []      # List of Kubernetes Secret names for image pull
 
@@ -186,13 +193,28 @@ replicaCount: 1
 
 image:
   repository: rabbitmq
-  tag: management-alpine
+  tag: "4.2.9-management-alpine"
 
 service:
   type: ClusterIP
   amqpPort: 5672
   managementPort: 15672
 ```
+
+### Database Values (auth, catalog and inference)
+
+```yaml
+database:
+  enabled: false                   # true adds the DB_* variables and a migration init container
+  host: postgres-rw                # created by the CloudNativePG cluster in infra-repository
+  port: 5432
+  name: auth_db
+  user: auth_service
+  existingSecret: auth-service-db  # must exist, password under the key "password"
+  seedDemoUsers: false             # auth-service only: adds a seed init container (logins with public passwords)
+```
+
+Enable it together with an image that uses the database: auth-service 1.3.0, catalog-service 1.4.0, inference-service 1.3.0 or newer. Those images do not start without it.
 
 ### Production Overrides (infra-repository)
 

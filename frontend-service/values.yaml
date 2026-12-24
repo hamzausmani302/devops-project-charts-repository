@@ -9,6 +9,17 @@ service:
   type: ClusterIP
   port: 80
 env: {}
+# More environment variables, as a standard Kubernetes env list. Unlike
+# "env", entries can read Secrets and ConfigMaps. Do not repeat a name that is
+# already set by the chart.
+#   - name: LOG_LEVEL
+#     value: "debug"
+#   - name: API_KEY
+#     valueFrom:
+#       secretKeyRef:
+#         name: my-secret
+#         key: api-key
+additionalEnv: []
 authServiceUrl: "http://auth-service:8081"
 catalogServiceUrl: "http://catalog-service:8000"
 ingressClass: "nginx"
